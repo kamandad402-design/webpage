@@ -1,0 +1,386 @@
+<!-- 
+    GROUP MEMBERS:
+    1. Student Name 1
+    2. Student Name 2
+    3. Student Name 3
+    
+    Assignment: Grand Horizon Hotel Website
+    Date: 2026-06-21
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Horizon Hotel - Luxury Stays</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #1a1a1a;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 8px 15px;
+        }
+
+        nav a:hover {
+            color: #ffc107;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 30px auto;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        main {
+            flex: 3;
+        }
+
+        aside {
+            flex: 1;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        /* Section Styling */
+        section {
+            background-color: white;
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: #1e3c72;
+            font-size: 2em;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #ffc107;
+            padding-bottom: 10px;
+        }
+
+        /* Articles */
+        article {
+            background-color: #f9f9f9;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2a5298;
+            border-radius: 4px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        article:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        article h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        article img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        article p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .price {
+            color: #27ae60;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .service-icon {
+            color: #ffc107;
+            font-weight: bold;
+        }
+
+        /* Aside Styling */
+        aside h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #ffc107;
+            padding-bottom: 10px;
+        }
+
+        aside ul {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        aside ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        aside ul li:last-child {
+            border-bottom: none;
+        }
+
+        aside a {
+            color: #2a5298;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        aside a:hover {
+            color: #ffc107;
+        }
+
+        .contact-info {
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .contact-info strong {
+            color: #1e3c72;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #ffc107;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>Grand Horizon Hotel</h1>
+        <p><em>Luxury stays, unforgettable memories.</em></p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Container with Flexbox -->
+    <div class="container">
+        <!-- Main Content -->
+        <main>
+            <!-- Our Rooms Section -->
+            <section id="rooms">
+                <h2>Our Rooms</h2>
+
+                <article>
+                    <h3>Standard Room</h3>
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&h=250&fit=crop" alt="Standard Room with queen bed and modern furnishings">
+                    <p>Experience <strong>comfort and convenience</strong> in our Standard Rooms. Each room is thoughtfully designed with modern amenities and elegant décor.</p>
+                    <p>Features include:</p>
+                    <ul>
+                        <li><mark>High-speed WiFi</mark> throughout the room</li>
+                        <li>42-inch flat-screen TV with premium channels</li>
+                        <li>Private marble bathroom with luxury toiletries</li>
+                        <li><em>Air conditioning</em> with individual climate control</li>
+                    </ul>
+                    <p class="price">₱2,500 <small>per night</small></p>
+                </article>
+
+                <article>
+                    <h3>Deluxe Suite</h3>
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&h=250&fit=crop" alt="Luxurious Deluxe Suite with king bed and premium furnishings">
+                    <p>Indulge in <strong>ultimate luxury</strong> with our Deluxe Suite, featuring spacious living areas and premium amenities.</p>
+                    <p>Premium features include:</p>
+                    <ul>
+                        <li><b>Separate living and sleeping areas</b> for maximum comfort</li>
+                        <li>King-size bed with Egyptian cotton linens</li>
+                        <li><mark>Jacuzzi bathtub</mark> and rainfall shower</li>
+                        <li>Business center with dedicated workspace</li>
+                        <li>Complimentary minibar and refreshments</li>
+                    </ul>
+                    <p class="price">₱5,000 <small>per night</small></p>
+                </article>
+            </section>
+
+            <!-- Our Services Section -->
+            <section id="services">
+                <h2>Our Services</h2>
+
+                <article>
+                    <h3><span class="service-icon">✓</span> Free WiFi & Digital Services</h3>
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=500&h=250&fit=crop" alt="Modern hotel business center with computers and WiFi">
+                    <p>Stay <em>connected</em> throughout your stay with our <strong>high-speed WiFi</strong> available in all rooms and common areas.</p>
+                    <p>Our digital services include:</p>
+                    <ul>
+                        <li>24/7 internet connectivity at ultra-fast speeds</li>
+                        <li>Business center with printing and scanning facilities</li>
+                        <li><mark>Mobile charging stations</mark> in all areas</li>
+                        <li>Virtual concierge services via mobile app</li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3><span class="service-icon">✓</span> Restaurant & Recreation</h3>
+                    <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=500&h=250&fit=crop" alt="Resort swimming pool surrounded by palm trees and sun loungers">
+                    <p>Enjoy <strong>world-class dining</strong> and entertainment at Grand Horizon Hotel.</p>
+                    <p>Our facilities feature:</p>
+                    <ul>
+                        <li><b>Award-winning restaurant</b> serving international cuisine</li>
+                        <li>Olympic-sized swimming pool with heated waters</li>
+                        <li><mark>Spa and wellness center</mark> with expert therapists</li>
+                        <li>Free airport shuttle service for all guests</li>
+                        <li>24/7 fitness center with professional trainers</li>
+                    </ul>
+                </article>
+            </section>
+        </main>
+
+        <!-- Sidebar -->
+        <aside>
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#book">Book Now</a></li>
+                <li><a href="#faq">FAQs</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#careers">Careers</a></li>
+            </ul>
+
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p><strong>Telephone:</strong> <u>+63 2 1234 5678</u></p>
+                <p><strong>Email:</strong> <u>info@grandhorizon.ph</u></p>
+                <p><strong>Address:</strong> <i>123 Coastal Highway, Paradise Island, Philippines</i></p>
+                <p><small>Available 24/7 for your inquiries</small></p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p><strong>© 2026 Grand Horizon Hotel. All rights reserved.</strong></p>
+        <p>Committed to providing exceptional hospitality and <em>unforgettable experiences</em>.</p>
+        <div class="social-links">
+            <a href="#facebook">Facebook</a>
+            <a href="#instagram">Instagram</a>
+            <a href="#twitter">Twitter</a>
+        </div>
+    </footer>
+</body>
+</html>
